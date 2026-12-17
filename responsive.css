@@ -1,0 +1,961 @@
+/* =====================================================================
+   responsive.css  —  Solar Engineering Ltd
+   Link this AFTER style.css on EVERY page:
+     <link rel="stylesheet" href="style.css">
+     <link rel="stylesheet" href="responsive.css">
+
+   Breakpoints used:
+     1024px  = tablets / small laptops
+      900px  = hamburger menu turns on
+      768px  = large phones / small tablets
+      480px  = small phones
+   ===================================================================== */
+
+
+/* =====================================================================
+   PART 1 — GENERAL (used on every page: navbar, menu, contact form,
+   partners strip, footer)
+   ===================================================================== */
+
+/* ---------- Safety rules: stop things spilling off the screen ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Hamburger button is hidden on big screens */
+.menu-toggle {
+  display: none;
+}
+
+/* Dark background behind the open mobile menu (hidden by default) */
+.nav-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  z-index: 998;
+}
+
+/* ---------- Tablets (≤ 1024px) ---------- */
+@media (max-width: 1024px) {
+  .navbar {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .navbar .logo {
+    max-height: 60px;
+    width: auto;
+    padding-right: 12px;
+  }
+
+  .navtext {
+    gap: 18px;
+  }
+
+  .navtext a {
+    font-size: 14px;
+  }
+ .block-grid {
+    padding-top: 320px;
+    border-bottom: 180px;
+    justify-content: space-between;
+  }
+
+  /* Footer: 4 columns -> 2 columns */
+  .footer-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  /* Partners: let logos wrap */
+  .partners-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+  }
+
+  .partner-logo {
+    flex: 0 0 calc(25% - 30px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .partner-logo img {
+    max-height: 60px;
+    width: auto;
+    object-fit: contain;
+  }
+}
+
+/* ---------- Hamburger menu turns on (≤ 900px) ---------- */
+@media (max-width: 900px) {
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1000;
+  }
+
+  /* The 3-line hamburger button */
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 22px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 1001;
+  }
+
+  .menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background: currentColor;
+    border-radius: 3px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  /* Turns into an X when open */
+  .menu-toggle.active span:nth-child(1) {
+    transform: translateY(9.5px) rotate(45deg);
+  }
+  .menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-toggle.active span:nth-child(3) {
+    transform: translateY(-9.5px) rotate(-45deg);
+  }
+
+  /* Menu slides in from the right */
+  .navtext {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 80%;
+    max-width: 320px;
+    height: 100vh;
+    margin: 0;
+    padding: 100px 28px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    background: #ffffff;
+    box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
+    overflow-y: auto;
+    list-style: none;
+    transition: right 0.35s ease;
+    z-index: 1000;
+  }
+
+  .navtext.active {
+    right: 0;
+  }
+
+  .navtext > li {
+    width: 100%;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .navtext > li > a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 16px 0;
+    font-size: 15px;
+  }
+
+  /* Contact button inside the mobile menu */
+  .navc {
+    margin-top: 20px;
+    height: 70px;
+    border-bottom: none !important;
+
+  }
+
+  .navc a {
+    justify-content: center !important;
+    padding: 14px 20px !important;
+  }
+
+  /* Dropdown: no hover popup on phones, it opens below on tap */
+  .dropdown-menu {
+    position: static !important;
+    display: none;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0 0 10px 14px;
+    list-style: none;
+    box-shadow: none !important;
+    background: transparent !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+
+  .dropdown.open .dropdown-menu {
+    display: block;
+  }
+
+   .dropdown-menu li a {
+    display: block !important;
+    padding: 10px 0 !important;
+    font-size: 13px !important;
+    color: #222 !important;
+    background: transparent !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    text-indent: 0 !important;
+    line-height: 1.4 !important;
+    height: auto !important;
+  }
+
+
+  .dropdown-arrow {
+    transition: transform 0.3s ease;
+  }
+
+  .dropdown.open .dropdown-arrow {
+    transform: rotate(180deg);
+  }
+
+  .nav-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Stop the page scrolling behind the open menu */
+  body.menu-open {
+    overflow: hidden;
+  }
+}
+
+/* ---------- Phones (≤ 768px) ---------- */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 14px 18px;
+  }
+
+  .navbar .logo {
+    max-height: 48px;
+  }
+   .block-grid {
+    padding-top: 400px;
+    border-bottom: 180px;
+    width: 1500px;
+    justify-content: space-between;
+  }
+
+  /* Contact form: 2 columns -> 1 column */
+  .contact-section {
+    padding: 60px 20px;
+  }
+
+  .contact-container {
+    width: 100%;
+    padding: 0;
+  }
+
+  .contact-title {
+    font-size: 30px;
+    line-height: 1.2;
+  }
+
+  .contact-form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .form-input,
+  .form-textarea,
+  .submit-btn {
+    width: 100%;
+    grid-column: 1 / -1;
+    font-size: 16px; /* 16px stops iPhones zooming in on tap */
+  }
+
+  .form-textarea {
+    min-height: 140px;
+  }
+
+  /* Partners: 3 per row */
+  .partners-section {
+    padding: 40px 20px;
+  }
+
+  .partners-container {
+    gap: 24px;
+  }
+
+  .partner-logo {
+    flex: 0 0 calc(33.333% - 24px);
+  }
+
+  .partner-logo img {
+    max-height: 45px;
+  }
+
+  /* Footer: 1 column */
+  .main-footer {
+    padding: 50px 20px 30px;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  /* Remove the forced line breaks so text flows naturally */
+  .footer-col p br {
+    display: none;
+  }
+
+  .footer-logo {
+    max-width: 180px;
+    height: auto;
+  }
+
+  .footer-heading {
+    font-size: 18px;
+    margin-bottom: 14px;
+  }
+
+  /* Long email addresses won't push the page sideways */
+  .footer-link {
+    display: block;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  .cert-logos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .cert-logos img {
+    max-height: 70px;
+    width: auto;
+  }
+}
+
+/* ---------- Small phones (≤ 480px) ---------- */
+@media (max-width: 480px) {
+  .navtext {
+    width: 100%;
+    max-width: none;
+  }
+
+  .contact-title {
+    font-size: 26px;
+  }
+
+  .partner-logo {
+    flex: 0 0 calc(50% - 24px);
+  }
+
+  .footer-col p,
+  .footer-link {
+    font-size: 14px;
+  }
+}
+
+
+/* =====================================================================
+   PART 2 — HOME PAGE ONLY (index.html)
+   hero cards, product blocks, about, what we do
+   ===================================================================== */
+
+/* ---------- Tablets (≤ 1024px) ---------- */
+@media (max-width: 1024px) {
+  /* Hero: keep 3 cards but shorter */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .hero-item {
+    position: relative;
+    display: block;
+    height: 420px;
+    overflow: hidden;
+  }
+
+  .hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-title {
+    font-size: 26px;
+  }
+
+  /* Product blocks */
+  .block-items {
+    position: relative;
+    display: block;
+    height: 360px;
+    overflow: hidden;
+  }
+
+  .block-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .block-title {
+    font-size: 26px;
+  }
+
+  /* About */
+  .about-section {
+    padding: 70px 32px;
+  }
+
+  .main-title {
+    font-size: 40px;
+  }
+
+  /* What we do */
+  .service-title {
+    font-size: 38px;
+  }
+
+  .service-content {
+    padding: 40px 32px;
+  }
+}
+
+/* ---------- Image + text stack (≤ 900px) ---------- */
+@media (max-width: 900px) {
+  .service-container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .service-img-wrapper {
+    position: relative;
+    width: 100%;
+    height: 320px;
+  }
+
+  .service-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .service-content {
+    width: 100%;
+  }
+
+  /* Hero: 1 big card on top, 2 below */
+  .hero-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-item:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .hero-item {
+    height: 340px;
+  }
+}
+
+/* ---------- Phones (≤ 768px) ---------- */
+@media (max-width: 768px) {
+  /* Hero: one card per row */
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .hero-item {
+    height: 280px;
+  }
+
+  .hero-title {
+    font-size: 24px;
+  }
+
+  /* Product blocks: one per row */
+  .block-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .block-container {
+    width: 100%;
+  }
+
+  .block-items {
+    height: 280px;
+  }
+
+  .block-title {
+    font-size: 24px;
+  }
+
+  .learn-more-text {
+    font-size: 13px;
+  }
+
+  /* About */
+  .about-section {
+    padding: 56px 20px;
+  }
+
+  .container {
+    width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .main-title {
+    font-size: 32px;
+  }
+
+  .description {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .description br {
+    display: none;
+  }
+
+  /* What we do */
+  .service-img-wrapper {
+    height: 250px;
+  }
+
+  .service-content {
+    padding: 40px 20px;
+  }
+
+  .service-title {
+    font-size: 30px;
+  }
+
+  .service-list li {
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+
+  .service-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 280px;
+    padding: 14px 20px;
+  }
+}
+
+/* ---------- Small phones (≤ 480px) ---------- */
+@media (max-width: 480px) {
+  .hero-item,
+  .block-items {
+    height: 230px;
+  }
+
+  .hero-title,
+  .block-title {
+    font-size: 21px;
+  }
+
+  .main-title,
+  .service-title {
+    font-size: 27px;
+  }
+
+  .subtitle,
+  .service-subtitle,
+  .contact-subtitle {
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+
+  .service-btn {
+    max-width: none;
+  }
+}
+
+
+
+
+
+@media (max-width: 900px) {
+
+    /* OUR PRODUCTS container */
+    .dropdown {
+        display: block;
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    /* OUR PRODUCTS link */
+    .dropdown-toggle {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+
+    /* Hide product links by default */
+    .dropdown-menu {
+        display: none;
+        position: static;
+        width: 100%;
+        min-width: 100%;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        background-color: #273338;
+    }
+
+    /* Disable desktop hover behaviour on mobile */
+    .dropdown:not(.open):hover .dropdown-menu {
+        display: none;
+    }
+
+    /* Show products when clicked */
+    .dropdown.open .dropdown-menu {
+        display: block;
+    }
+
+    /* Remove desktop dropdown spacing */
+    .dropdown-menu::before {
+        display: none;
+    }
+
+    /* Individual product links */
+    .dropdown-menu li a {
+        display: block;
+        color: white;
+        padding: 15px 20px;
+        font-size: 12px;
+    }
+
+}
+
+/* ===== Hero & product cards: show title, LEARN MORE and arrow on phones/tablets ===== */
+@media (max-width: 900px) {
+  .hero-item,
+  .block-items {
+    position: relative !important;
+    display: block !important;
+    overflow: hidden !important;
+  }
+
+  .hero-overlay,
+  .block-overlay {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    top: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    padding: 20px !important;
+    box-sizing: border-box !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    z-index: 2 !important;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0)) !important;
+  }
+
+  .hero-title,
+  .block-title {
+    color: #ffffff !important;
+    margin: 0 0 12px 0 !important;
+    display: block !important;
+  }
+
+  .learn-more-wrapper {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  .learn-more-flex {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    width: 100% !important;
+    margin-bottom: 10px !important;
+  }
+
+  .learn-more-text {
+    display: inline-block !important;
+    color: #ffffff !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1px !important;
+  }
+
+  .arrow-icon {
+    display: inline-block !important;
+    color: #ffffff !important;
+    font-size: 18px !important;
+    opacity: 1 !important;
+  }
+
+  .animated-line-container {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    height: 1px !important;
+    background-color: rgba(255, 255, 255, 0.4) !important;
+  }
+}
+
+
+
+.hero-inner img, .hp-hero-img, .sh-hero-img, .wt-hero-img,
+.product-img-box img, .pv-img-box img, .hp-list-img-wrapper img,
+.swh-list-img-wrapper img, .op-image-wrapper img, .contact-image-side img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ================= TABLET (≤ 900px) ================= */
+@media (max-width: 900px) {
+
+  /* Hero banners (all product pages) */
+  .hero-inner, .hp-inner, .hp-hero-inner, .sh-hero-inner, .wt-hero-inner {
+    height: auto !important;
+    min-height: 260px;
+    overflow: hidden;
+    object-fit: cover;
+  }
+  .hero-inner img, .hp-hero-img, .sh-hero-img, .wt-hero-img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+  }
+  .hero-content { padding: 0 24px; }
+
+  /* Big titles */
+  .ac-large-title, .hp-main-title, .sp-hero-title,
+  .swh-hero-title, .wt-main-title, .contact-main-title, .op-main-title {
+    font-size: 36px !important;
+    line-height: 1.2;
+  }
+
+  /* Text sections */
+  .ac-info-section, .hp-section-container, .hp-content-box,
+  .sp-main-wrapper, .sp-content-container,
+  .swh-section-wrapper, .swh-content-box,
+  .wt-section-wrapper, .wt-content-box {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+    box-sizing: border-box;
+  }
+
+  /* Product grids: 2 per row */
+  .products-grid, .pv-grid-container, .hp-list-grid, .swh-list-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 20px !important;
+    padding: 0 24px;
+    box-sizing: border-box;
+  }
+  .product-card, .pv-grid-item, .hp-list-item, .swh-list-item {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .product-img-box img, .pv-img-box img,
+  .hp-list-img-wrapper img, .swh-list-img-wrapper img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+  }
+
+  /* Other Products: 2 per row */
+  .op-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 16px !important;
+    padding: 0 24px;
+    box-sizing: border-box;
+  }
+  .op-card { width: 100% !important; }
+  .op-image-wrapper img { width: 100%; height: 200px; object-fit: cover; }
+
+  /* Contact page: image on top, form below */
+  .contact-split-section {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .contact-image-side, .contact-content-side {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .contact-image-side img { width: 100%; height: 300px; object-fit: cover; }
+  .contact-content-side, .contact-section, .contact-header {
+    padding: 32px 24px !important;
+    box-sizing: border-box;
+  }
+  .contact-item { gap: 12px; }
+  .form-input, .form-textarea { width: 100% !important; box-sizing: border-box; }
+}
+
+/* ================= PHONE (≤ 600px) ================= */
+@media (max-width: 600px) {
+
+  .hero-inner img, .hp-hero-img, .sh-hero-img, .wt-hero-img { height: 220px; }
+
+  .ac-large-title, .hp-main-title, .sp-hero-title,
+  .swh-hero-title, .wt-main-title, .contact-main-title, .op-main-title {
+    font-size: 28px !important;
+  }
+  .sp-sub-title, .contact-title { font-size: 20px !important; }
+  .sp-paragraph, .hp-description, .swh-description,
+  .wt-description, .contact-subtitle { font-size: 15px !important; line-height: 1.6; }
+
+  /* Product grids: 1 per row */
+  .products-grid, .pv-grid-container, .hp-list-grid, .swh-list-grid {
+    grid-template-columns: 1fr !important;
+    padding: 0 16px;
+  }
+
+  /* Other Products: 1 per row */
+  .op-grid { grid-template-columns: 1fr !important; padding: 0 16px; }
+
+  /* Solar water heater highlight box */
+  .swh-product-highlight, .swh-text-group {
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+
+  /* Contact rows: keep icon, text and arrow tidy */
+  .contact-item { padding: 14px 0 !important; }
+  .item-left, .item-center { min-width: 0; }
+  .item-center { overflow-wrap: anywhere; }
+  .contact-content-side, .contact-section, .contact-header { padding: 24px 16px !important; }
+  .submit-btn { width: 100%; }
+}
+
+/* Air Conditioning banner — mobile and tablet only */
+@media (max-width: 900px) {
+  .air-conditioning,
+  .air-conditioning .hero-inner {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    padding: 0 !important;
+  }
+
+  .air-conditioning .hero-inner {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .air-conditioning .hero-inner > img {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    transform: none !important;
+    object-fit: contain !important;
+  }
+}
+
+
+/* =================================
+   MOBILE PRODUCT HERO IMAGE FIX
+   ================================= */
+
+@media screen and (max-width: 768px) {
+
+    /* Hero containers on product pages */
+    .hp-hero-section,
+    .sh-hero-section,
+    .wt-hero-section,
+    .air-conditioning,
+    .pv-hero-section {
+
+        width: calc(100% - 40px);
+        height: 0.5vh;
+        min-height: 220px;
+        margin: 0 20px 20px;
+        position: relative;
+        overflow: hidden;
+        background-color: #000;
+    }
+
+    /* Inner containers */
+    .hp-hero-inner,
+    .sh-hero-inner,
+    .wt-hero-inner,
+    .hero-inner {
+
+        width: 100%;
+        height: 100%;
+        position: relative;
+    }
+
+    /* Hero images */
+    .hp-hero-img,
+    .sh-hero-img,
+    .wt-hero-section img,
+    .air-conditioning img,
+    .pv-hero-section img {
+
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+    }
+
+}
